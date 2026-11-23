@@ -1,0 +1,25 @@
+// SPDX-License-Identifier: GPL-2.0-or-later OR MIT
+
+/dts-v1/;
+
+#include "rtl933x.dtsi"
+
+/ {
+	model = "UNIPOE PM228TVXM-4X-DA-V2";
+	compatible = "unipoe,pm228tvxm-4x-da-v2", "realtek,rtl9335";
+
+	aliases {
+		serial0 = &uart0;
+	};
+
+	chosen {
+		bootargs = "earlycon console=ttyS0,9600n8 loglevel=8";
+		stdout-path = "serial0:9600n8";
+	};
+
+	memory@10000000 {
+		device_type = "memory";
+		/* Two Nanya NT5AD256M16E4-JR chips, 512 MiB each. */
+		reg = <0 0x10000000 0 0x40000000>;
+	};
+};
