@@ -88,5 +88,9 @@
 		reg = <0 0x02000000 0 0x00300000>;
 		#address-cells = <1>;
 		#size-cells = <0>;
+
+		mdio_serdes: mdio-serdes {
+			compatible = "realtek,rtl9330-serdes-mdio";
+		};
 	};
 };
