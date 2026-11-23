@@ -34,6 +34,14 @@
 #define RTSDS_931X_PAGE_CNT		192
 #define RTSDS_931X_BASE			0x5638
 
+#define RTSDS_933X_SDS_CNT		40
+#define RTSDS_933X_PAGE_CNT		64
+#define RTSDS_933X_BASE			0x1a10		/* SDS_REG_ACC0 */
+
+#define RTSDS_933X_CMD_SDS_MASK		GENMASK(7, 2)
+#define RTSDS_933X_CMD_PAGE_MASK	GENMASK(13, 8)
+#define RTSDS_933X_CMD_REG_MASK		GENMASK(18, 14)
+
 #define RTSDS_93XX_CMD_READ		0
 #define RTSDS_93XX_CMD_WRITE		BIT(1)
 #define RTSDS_93XX_CMD_BUSY		BIT(0)
@@ -586,6 +594,28 @@ static const struct rtsds_config rtsds_931x_cfg = {
 	.write			= rtsds_93xx_write,
 };
 
+/*
+ * RTL9330 has 16x10G and 24x25G SerDes, 40 in total. RTL933x passes SerDes
+ * IDs directly to hardware without the RTL931x frontend-backend mapping.
+ * The indirect access method resembles RTL930x/RTL931x, but the register
+ * layout differs to accommodate the higher SerDes count.
+ *
+ * The SDK groups RTL933x and RTL932x under the Neo codename. RTL932x is
+ * expected to be able to reuse this RTL933x code, but compatibility has not
+ * been verified; support here is scoped to RTL933x.
+ */
+static const struct rtsds_config rtsds_933x_cfg = {
+	.sds_cnt		= RTSDS_933X_SDS_CNT,
+	.page_cnt		= RTSDS_933X_PAGE_CNT,
+	.base			= RTSDS_933X_BASE,
+	.cmd_sds_mask		= RTSDS_933X_CMD_SDS_MASK,
+	.cmd_page_mask		= RTSDS_933X_CMD_PAGE_MASK,
+	.cmd_reg_mask		= RTSDS_933X_CMD_REG_MASK,
+	.get_backing_sds	= rtsds_930x_get_backing_sds,
+	.read			= rtsds_93xx_read,
+	.write			= rtsds_93xx_write,
+};
+
 static const struct rtsds_config rtsds_960x_cfg = {
 	.sds_cnt		= RTSDS_960X_SDS_CNT,
 	.page_cnt		= RTSDS_960X_PAGE_CNT,
@@ -611,6 +641,10 @@ static const struct of_device_id rtsds_of_match[] = {
 	{
 		.compatible = "realtek,rtl9311-serdes-mdio",
 		.data = &rtsds_931x_cfg,
+	},
+	{
+		.compatible = "realtek,rtl9330-serdes-mdio",
+		.data = &rtsds_933x_cfg,
 	},
 	{
 		.compatible = "realtek,rtl9607c-serdes-mdio",
