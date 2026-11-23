@@ -98,8 +98,9 @@ static bool rtsds_mmd_to_sds(struct rtsds_ctrl *ctrl, int addr, int devad, int m
  * with mdio command line tools can be time consuming. Provide a convenient register dump.
  */
 
-#define RTSDS_DBG_PAGE_NAMES	0x36
-#define RTSDS_DBG_ROOT_DIR	"realtek_otto_serdes"
+#define RTSDS_DBG_PAGE_NAMES		0x40
+#define RTSDS_DBG_PAGE_NAME_WIDTH	18
+#define RTSDS_DBG_ROOT_DIR		"realtek_otto_serdes"
 
 struct rtsds_debug_info {
 	struct rtsds_ctrl *ctrl;
@@ -113,7 +114,16 @@ static const char * const rtsds_page_name[RTSDS_DBG_PAGE_NAMES] = {
 	[0x06] = "TGR_PRO_0",	[0x07] = "TGR_PRO_1",
 	[0x08] = "TGX_STD_0",	[0x09] = "TGX_STD_1",
 	[0x0a] = "TGX_PRO_0",	[0x0b] = "TGX_PRO_1",
-	[0x0c] = "WSDS_DIG",	[0x1f] = "WDIG",
+	[0x0c] = "WSDS_DIG",	[0x0d] = "MMD",
+	[0x0e] = "TGR_STD_3",	[0x0f] = "TGR_STD_4",
+	[0x10] = "TGR_STD_5",	[0x11] = "TGR_STD_6",
+	[0x12] = "TGR_STD_7",	[0x13] = "TGR_STD_8",
+	[0x14] = "TGR_STD_9",	[0x15] = "TGR_STD_10",
+	[0x16] = "TGR_STD_11",	[0x17] = "TGR_STD_12",
+	[0x18] = "TGR_STD_13",	[0x19] = "TGR_STD_14",
+	[0x1a] = "TGR_STD_15",	[0x1b] = "TGR_STD_16",
+	[0x1c] = "TGR_STD_17",
+	[0x1e] = "TGR_PRO_2",	[0x1f] = "WDIG",
 	[0x20] = "ANA_MISC",	[0x21] = "ANA_COM",
 	[0x22] = "ANA_SPD",	[0x23] = "ANA_SPD_EXT",
 	[0x24] = "ANA_1G2",	[0x25] = "ANA_1G2_EXT",
@@ -125,6 +135,16 @@ static const char * const rtsds_page_name[RTSDS_DBG_PAGE_NAMES] = {
 	[0x30] = "GPON_SP",	[0x31] = "GPON_SP_EXT",
 	[0x32] = "EPON_SP",	[0x33] = "EPON_SP_EXT",
 	[0x34] = "ANA_6G0",	[0x35] = "ANA_6G0_EXT",
+	[0x36] = "ANA_COM_EXT",
+	[0x37] = "ANA_25P78125G",
+	[0x38] = "ANA_25P78125G_EXT",
+	[0x39] = "ANA_1P25G_EXT2",
+	[0x3a] = "ANA_3P125G_EXT2",
+	[0x3b] = "ANA_5G_EXT2",
+	[0x3c] = "ANA_10P3125G_EXT2",
+	[0x3d] = "ANA_25P78125G_EXT2",
+	[0x3e] = "ANA_COM_EXT2",
+	[0x3f] = "ANA_SPD_EXT2",
 };
 
 static int rtsds_sds_to_mmd(int sds_page, int sds_regnum)
@@ -147,16 +167,20 @@ static int rtsds_dbg_registers_show(struct seq_file *seqf, void *unused)
 	do {
 		subpage = RTSDS_SUBPAGE(page);
 		if (!subpage) {
-			seq_printf(seqf, "Back SDS %02d:", ctrl->cfg->get_backing_sds(sds, page));
+			seq_printf(seqf, "Back SDS %02d:%*s",
+				   ctrl->cfg->get_backing_sds(sds, page),
+				   RTSDS_DBG_PAGE_NAME_WIDTH - 12, "");
 			for (regnum = 0; regnum < RTSDS_REG_CNT; regnum++)
 				seq_printf(seqf, "   %02X", regnum);
 			seq_puts(seqf, "\n");
 		}
 
 		if (subpage < RTSDS_DBG_PAGE_NAMES && rtsds_page_name[subpage])
-			seq_printf(seqf, "%*s: ", -12, rtsds_page_name[subpage]);
+			seq_printf(seqf, "%*s: ", -RTSDS_DBG_PAGE_NAME_WIDTH,
+				   rtsds_page_name[subpage]);
 		else
-			seq_printf(seqf, "PAGE %02X     : ", page);
+			seq_printf(seqf, "PAGE %02X%*s: ", page,
+				   RTSDS_DBG_PAGE_NAME_WIDTH - 7, "");
 
 		for (regnum = 0; regnum < RTSDS_REG_CNT; regnum++)
 			seq_printf(seqf, "%04X ",
