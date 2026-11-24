@@ -12,24 +12,23 @@ Add a new MDIO controller driver supporting the RTL838x (maple), RTL839x
 
 Signed-off-by: Sander Vanheule <sander@svanheule.net>
 ---
- drivers/net/mdio/Kconfig                 |  10 ++
+ drivers/net/mdio/Kconfig                 |   9 ++
  drivers/net/mdio/Makefile                |   1 +
- drivers/net/mdio/mdio-realtek-otto-aux.c | 175 +++++++++++++++++++++++
- 3 files changed, 186 insertions(+)
+ drivers/net/mdio/mdio-realtek-otto-aux.c | 199 +++++++++++++++++++++++
+ 3 files changed, 209 insertions(+)
  create mode 100644 drivers/net/mdio/mdio-realtek-otto-aux.c
 
 --- a/drivers/net/mdio/Kconfig
 +++ b/drivers/net/mdio/Kconfig
-@@ -192,6 +192,16 @@ config MDIO_REGMAP
+@@ -192,6 +192,15 @@ config MDIO_REGMAP
  	  regmap. Users willing to use this driver must explicitly select
  	  REGMAP.
  
 +config MDIO_REALTEK_OTTO_AUX
 +	tristate "Realtek Otto auxiliary MDIO interface support"
 +	default MACH_REALTEK_RTL
-+	depends on MACH_REALTEK_RTL
++	depends on MACH_REALTEK_RTL || ARCH_REALTEK
 +	depends on MFD_SYSCON
-+	select MDIO_DEVRES
 +	help
 +	  This driver supports the auxilairy MDIO bus on RTL838x SoCs. This bus
 +	  is typically used to attach RTL8231 GPIO extenders.
@@ -49,7 +48,7 @@ Signed-off-by: Sander Vanheule <sander@svanheule.net>
  obj-$(CONFIG_MDIO_THUNDER)		+= mdio-thunder.o
 --- /dev/null
 +++ b/drivers/net/mdio/mdio-realtek-otto-aux.c
-@@ -0,0 +1,187 @@
+@@ -0,0 +1,199 @@
 +// SPDX-License-Identifier: GPL-2.0-or-later
 +
 +#include <linux/mfd/core.h>
@@ -66,6 +65,7 @@ Signed-off-by: Sander Vanheule <sander@svanheule.net>
 +#define RTL8390_EXT_GPIO_INDIRECT_ACCESS	0x0224
 +#define RTL9300_EXT_GPIO_INDIRECT_ACCESS	0xC620
 +#define RTL9310_EXT_GPIO_INDIRECT_ACCESS	0x07F4
++#define RTL9330_EXT_GPIO_INDIRECT_ACCESS	0x063c
 +
 +#define RTL83XX_AUX_MDIO_DATA_OFFSET		16
 +#define RTL83XX_AUX_MDIO_RCMD_FAIL		0
@@ -109,6 +109,13 @@ Signed-off-by: Sander Vanheule <sander@svanheule.net>
 +
 +static const struct realtek_aux_mdio_info info_rtl931x = {
 +	.cmd_reg = RTL9310_EXT_GPIO_INDIRECT_ACCESS,
++	.data_offset = RTL93XX_AUX_MDIO_DATA_OFFSET,
++	.rcmd_fail_mask = RTL93XX_AUX_MDIO_RCMD_FAIL,
++	.timeout_us = 19000,
++};
++
++static const struct realtek_aux_mdio_info info_rtl9330 = {
++	.cmd_reg = RTL9330_EXT_GPIO_INDIRECT_ACCESS,
 +	.data_offset = RTL93XX_AUX_MDIO_DATA_OFFSET,
 +	.rcmd_fail_mask = RTL93XX_AUX_MDIO_RCMD_FAIL,
 +	.timeout_us = 19000,
@@ -220,6 +227,10 @@ Signed-off-by: Sander Vanheule <sander@svanheule.net>
 +	{
 +		.compatible = "realtek,rtl9310-aux-mdio",
 +		.data = &info_rtl931x,
++	},
++	{
++		.compatible = "realtek,rtl9330-aux-mdio",
++		.data = &info_rtl9330,
 +	},
 +	{ /* sentinel */ }
 +};
