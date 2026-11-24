@@ -60,6 +60,23 @@
 		#size-cells = <2>;
 		ranges;
 
+		gpio0: gpio@1081200 {
+			compatible = "realtek,rtl9330-gpio", "realtek,otto-gpio";
+			reg = <0 0x01081200 0 0x1c>;
+
+			gpio-controller;
+			#gpio-cells = <2>;
+			ngpios = <32>;
+
+			interrupt-controller;
+			#interrupt-cells = <2>;
+			#address-cells = <0>;
+			interrupts = <GIC_SPI 83 IRQ_TYPE_LEVEL_HIGH>,
+				     <GIC_SPI 84 IRQ_TYPE_LEVEL_HIGH>,
+				     <GIC_SPI 85 IRQ_TYPE_LEVEL_HIGH>,
+				     <GIC_SPI 86 IRQ_TYPE_LEVEL_HIGH>;
+		};
+
 		gic: interrupt-controller@600000 {
 			compatible = "arm,gic-v3";
 			reg = <0 0x00600000 0 0x00010000>,
