@@ -116,6 +116,18 @@
 	};
 };
 
+&i2c0 {
+	clock-frequency = <100000>;
+	status = "okay";
+
+	i2c-mux@70 {
+		compatible = "nxp,pca9548";
+		reg = <0x70>;
+		#address-cells = <1>;
+		#size-cells = <0>;
+	};
+};
+
 &mdio_aux {
 	status = "okay";
 
