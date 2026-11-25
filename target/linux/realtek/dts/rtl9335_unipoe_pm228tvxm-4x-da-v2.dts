@@ -130,7 +130,9 @@
 
 &mdio_aux {
 	status = "okay";
+};
 
+&mdio_aux0 {
 	gpio1: gpio@0 {
 		compatible = "realtek,rtl8231";
 		reg = <0>;
