@@ -114,6 +114,222 @@
 		/* Two Nanya NT5AD256M16E4-JR chips, 512 MiB each. */
 		reg = <0 0x10000000 0 0x40000000>;
 	};
+
+	sfp1: sfp-1 {
+		compatible = "sff,sfp";
+		i2c-bus = <&i2c_sfp1>;
+		mod-def0-gpios = <&gpio1 1 GPIO_ACTIVE_LOW>;
+		los-gpios = <&gpio1 0 GPIO_ACTIVE_HIGH>;
+		tx-fault-gpios = <&gpio1 2 GPIO_ACTIVE_HIGH>;
+		tx-disable-gpios = <&gpio3 0 GPIO_ACTIVE_HIGH>;
+	};
+
+	sfp2: sfp-2 {
+		compatible = "sff,sfp";
+		i2c-bus = <&i2c_sfp2>;
+		mod-def0-gpios = <&gpio1 4 GPIO_ACTIVE_LOW>;
+		los-gpios = <&gpio1 3 GPIO_ACTIVE_HIGH>;
+		tx-fault-gpios = <&gpio1 5 GPIO_ACTIVE_HIGH>;
+		tx-disable-gpios = <&gpio3 1 GPIO_ACTIVE_HIGH>;
+	};
+
+	sfp3: sfp-3 {
+		compatible = "sff,sfp";
+		i2c-bus = <&i2c_sfp3>;
+		mod-def0-gpios = <&gpio1 7 GPIO_ACTIVE_LOW>;
+		los-gpios = <&gpio1 6 GPIO_ACTIVE_HIGH>;
+		tx-fault-gpios = <&gpio1 8 GPIO_ACTIVE_HIGH>;
+		tx-disable-gpios = <&gpio3 2 GPIO_ACTIVE_HIGH>;
+	};
+
+	sfp4: sfp-4 {
+		compatible = "sff,sfp";
+		i2c-bus = <&i2c_sfp4>;
+		mod-def0-gpios = <&gpio1 10 GPIO_ACTIVE_LOW>;
+		los-gpios = <&gpio1 9 GPIO_ACTIVE_HIGH>;
+		tx-fault-gpios = <&gpio1 11 GPIO_ACTIVE_HIGH>;
+		tx-disable-gpios = <&gpio3 3 GPIO_ACTIVE_HIGH>;
+	};
+
+	sfp5: sfp-5 {
+		compatible = "sff,sfp";
+		i2c-bus = <&i2c_sfp5>;
+		mod-def0-gpios = <&gpio1 13 GPIO_ACTIVE_LOW>;
+		los-gpios = <&gpio1 12 GPIO_ACTIVE_HIGH>;
+		tx-fault-gpios = <&gpio1 14 GPIO_ACTIVE_HIGH>;
+		tx-disable-gpios = <&gpio3 4 GPIO_ACTIVE_HIGH>;
+	};
+
+	sfp6: sfp-6 {
+		compatible = "sff,sfp";
+		i2c-bus = <&i2c_sfp6>;
+		mod-def0-gpios = <&gpio1 22 GPIO_ACTIVE_LOW>;
+		los-gpios = <&gpio1 21 GPIO_ACTIVE_HIGH>;
+		tx-fault-gpios = <&gpio1 23 GPIO_ACTIVE_HIGH>;
+		tx-disable-gpios = <&gpio3 5 GPIO_ACTIVE_HIGH>;
+	};
+
+	sfp7: sfp-7 {
+		compatible = "sff,sfp";
+		i2c-bus = <&i2c_sfp7>;
+		mod-def0-gpios = <&gpio1 25 GPIO_ACTIVE_LOW>;
+		los-gpios = <&gpio1 24 GPIO_ACTIVE_HIGH>;
+		tx-fault-gpios = <&gpio1 26 GPIO_ACTIVE_HIGH>;
+		tx-disable-gpios = <&gpio3 6 GPIO_ACTIVE_HIGH>;
+	};
+
+	sfp8: sfp-8 {
+		compatible = "sff,sfp";
+		i2c-bus = <&i2c_sfp8>;
+		mod-def0-gpios = <&gpio1 28 GPIO_ACTIVE_LOW>;
+		los-gpios = <&gpio1 27 GPIO_ACTIVE_HIGH>;
+		tx-fault-gpios = <&gpio1 29 GPIO_ACTIVE_HIGH>;
+		tx-disable-gpios = <&gpio3 7 GPIO_ACTIVE_HIGH>;
+	};
+
+	sfp9: sfp-9 {
+		compatible = "sff,sfp";
+		i2c-bus = <&i2c_sfp9>;
+		mod-def0-gpios = <&gpio1 31 GPIO_ACTIVE_LOW>;
+		los-gpios = <&gpio1 30 GPIO_ACTIVE_HIGH>;
+		tx-fault-gpios = <&gpio1 32 GPIO_ACTIVE_HIGH>;
+		tx-disable-gpios = <&gpio3 8 GPIO_ACTIVE_HIGH>;
+	};
+
+	sfp10: sfp-10 {
+		compatible = "sff,sfp";
+		i2c-bus = <&i2c_sfp10>;
+		mod-def0-gpios = <&gpio1 34 GPIO_ACTIVE_LOW>;
+		los-gpios = <&gpio1 33 GPIO_ACTIVE_HIGH>;
+		tx-fault-gpios = <&gpio1 36 GPIO_ACTIVE_HIGH>;
+		tx-disable-gpios = <&gpio3 9 GPIO_ACTIVE_HIGH>;
+	};
+
+	sfp11: sfp-11 {
+		compatible = "sff,sfp";
+		i2c-bus = <&i2c_sfp11>;
+		mod-def0-gpios = <&gpio2 1 GPIO_ACTIVE_LOW>;
+		los-gpios = <&gpio2 0 GPIO_ACTIVE_HIGH>;
+		tx-fault-gpios = <&gpio2 2 GPIO_ACTIVE_HIGH>;
+		tx-disable-gpios = <&gpio3 10 GPIO_ACTIVE_HIGH>;
+	};
+
+	sfp12: sfp-12 {
+		compatible = "sff,sfp";
+		i2c-bus = <&i2c_sfp12>;
+		mod-def0-gpios = <&gpio2 4 GPIO_ACTIVE_LOW>;
+		los-gpios = <&gpio2 3 GPIO_ACTIVE_HIGH>;
+		tx-fault-gpios = <&gpio2 5 GPIO_ACTIVE_HIGH>;
+		tx-disable-gpios = <&gpio3 11 GPIO_ACTIVE_HIGH>;
+	};
+
+	sfp13: sfp-13 {
+		compatible = "sff,sfp";
+		i2c-bus = <&i2c_sfp13>;
+		mod-def0-gpios = <&gpio2 7 GPIO_ACTIVE_LOW>;
+		los-gpios = <&gpio2 6 GPIO_ACTIVE_HIGH>;
+		tx-fault-gpios = <&gpio2 8 GPIO_ACTIVE_HIGH>;
+		tx-disable-gpios = <&gpio3 12 GPIO_ACTIVE_HIGH>;
+	};
+
+	sfp14: sfp-14 {
+		compatible = "sff,sfp";
+		i2c-bus = <&i2c_sfp14>;
+		mod-def0-gpios = <&gpio2 10 GPIO_ACTIVE_LOW>;
+		los-gpios = <&gpio2 9 GPIO_ACTIVE_HIGH>;
+		tx-fault-gpios = <&gpio2 11 GPIO_ACTIVE_HIGH>;
+		tx-disable-gpios = <&gpio3 13 GPIO_ACTIVE_HIGH>;
+	};
+
+	sfp15: sfp-15 {
+		compatible = "sff,sfp";
+		i2c-bus = <&i2c_sfp15>;
+		mod-def0-gpios = <&gpio2 13 GPIO_ACTIVE_LOW>;
+		los-gpios = <&gpio2 12 GPIO_ACTIVE_HIGH>;
+		tx-fault-gpios = <&gpio2 14 GPIO_ACTIVE_HIGH>;
+		tx-disable-gpios = <&gpio3 14 GPIO_ACTIVE_HIGH>;
+	};
+
+	sfp16: sfp-16 {
+		compatible = "sff,sfp";
+		i2c-bus = <&i2c_sfp16>;
+		mod-def0-gpios = <&gpio2 22 GPIO_ACTIVE_LOW>;
+		los-gpios = <&gpio2 21 GPIO_ACTIVE_HIGH>;
+		tx-fault-gpios = <&gpio2 23 GPIO_ACTIVE_HIGH>;
+		tx-disable-gpios = <&gpio3 21 GPIO_ACTIVE_HIGH>;
+	};
+
+	sfp17: sfp-17 {
+		compatible = "sff,sfp";
+		i2c-bus = <&i2c_sfp17>;
+		mod-def0-gpios = <&gpio2 25 GPIO_ACTIVE_LOW>;
+		los-gpios = <&gpio2 24 GPIO_ACTIVE_HIGH>;
+		tx-fault-gpios = <&gpio2 26 GPIO_ACTIVE_HIGH>;
+		tx-disable-gpios = <&gpio3 22 GPIO_ACTIVE_HIGH>;
+	};
+
+	sfp18: sfp-18 {
+		compatible = "sff,sfp";
+		i2c-bus = <&i2c_sfp18>;
+		mod-def0-gpios = <&gpio2 28 GPIO_ACTIVE_LOW>;
+		los-gpios = <&gpio2 27 GPIO_ACTIVE_HIGH>;
+		tx-fault-gpios = <&gpio2 29 GPIO_ACTIVE_HIGH>;
+		tx-disable-gpios = <&gpio3 23 GPIO_ACTIVE_HIGH>;
+	};
+
+	sfp19: sfp-19 {
+		compatible = "sff,sfp";
+		i2c-bus = <&i2c_sfp19>;
+		mod-def0-gpios = <&gpio2 31 GPIO_ACTIVE_LOW>;
+		los-gpios = <&gpio2 30 GPIO_ACTIVE_HIGH>;
+		tx-fault-gpios = <&gpio2 32 GPIO_ACTIVE_HIGH>;
+		tx-disable-gpios = <&gpio3 24 GPIO_ACTIVE_HIGH>;
+	};
+
+	sfp20: sfp-20 {
+		compatible = "sff,sfp";
+		i2c-bus = <&i2c_sfp20>;
+		mod-def0-gpios = <&gpio2 34 GPIO_ACTIVE_LOW>;
+		los-gpios = <&gpio2 33 GPIO_ACTIVE_HIGH>;
+		tx-fault-gpios = <&gpio2 36 GPIO_ACTIVE_HIGH>;
+		tx-disable-gpios = <&gpio3 25 GPIO_ACTIVE_HIGH>;
+	};
+
+	sfp21: sfp-21 {
+		compatible = "sff,sfp";
+		i2c-bus = <&i2c_sfp21>;
+		mod-def0-gpios = <&gpio4 1 GPIO_ACTIVE_LOW>;
+		los-gpios = <&gpio4 0 GPIO_ACTIVE_HIGH>;
+		tx-fault-gpios = <&gpio4 2 GPIO_ACTIVE_HIGH>;
+		tx-disable-gpios = <&gpio3 26 GPIO_ACTIVE_HIGH>;
+	};
+
+	sfp22: sfp-22 {
+		compatible = "sff,sfp";
+		i2c-bus = <&i2c_sfp22>;
+		mod-def0-gpios = <&gpio4 4 GPIO_ACTIVE_LOW>;
+		los-gpios = <&gpio4 3 GPIO_ACTIVE_HIGH>;
+		tx-fault-gpios = <&gpio4 5 GPIO_ACTIVE_HIGH>;
+		tx-disable-gpios = <&gpio3 27 GPIO_ACTIVE_HIGH>;
+	};
+
+	sfp23: sfp-23 {
+		compatible = "sff,sfp";
+		i2c-bus = <&i2c_sfp23>;
+		mod-def0-gpios = <&gpio4 7 GPIO_ACTIVE_LOW>;
+		los-gpios = <&gpio4 6 GPIO_ACTIVE_HIGH>;
+		tx-fault-gpios = <&gpio4 8 GPIO_ACTIVE_HIGH>;
+		tx-disable-gpios = <&gpio3 28 GPIO_ACTIVE_HIGH>;
+	};
+
+	sfp24: sfp-24 {
+		compatible = "sff,sfp";
+		i2c-bus = <&i2c_sfp24>;
+		mod-def0-gpios = <&gpio4 10 GPIO_ACTIVE_LOW>;
+		los-gpios = <&gpio4 9 GPIO_ACTIVE_HIGH>;
+		tx-fault-gpios = <&gpio4 11 GPIO_ACTIVE_HIGH>;
+		tx-disable-gpios = <&gpio3 29 GPIO_ACTIVE_HIGH>;
+	};
 };
 
 &i2c0 {
@@ -399,6 +615,22 @@
 		gpio-controller;
 		#gpio-cells = <2>;
 		gpio-ranges = <&gpio3 0 0 37>;
+
+		led-controller {
+			compatible = "realtek,rtl8231-leds";
+			status = "disabled";
+		};
+	};
+};
+
+&mdio_aux1 {
+	gpio4: gpio@0 {
+		compatible = "realtek,rtl8231";
+		reg = <0>;
+
+		gpio-controller;
+		#gpio-cells = <2>;
+		gpio-ranges = <&gpio4 0 0 37>;
 
 		led-controller {
 			compatible = "realtek,rtl8231-leds";
