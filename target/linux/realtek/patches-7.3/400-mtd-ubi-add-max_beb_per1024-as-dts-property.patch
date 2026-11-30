@@ -28,7 +28,7 @@ Signed-off-by: Michael Zavertkin <misha.zavertkin@mail.ru>
      description: UBI Volumes
 --- a/drivers/mtd/ubi/build.c
 +++ b/drivers/mtd/ubi/build.c
-@@ -1233,11 +1233,15 @@ static struct mtd_info * __init open_mtd
+@@ -1248,11 +1248,15 @@ static struct mtd_info * __init open_mtd
  static void ubi_notify_add(struct mtd_info *mtd)
  {
  	struct device_node *np = mtd_get_of_node(mtd);
@@ -44,12 +44,12 @@ Signed-off-by: Michael Zavertkin <misha.zavertkin@mail.ru>
  	/*
  	 * we are already holding &mtd_table_mutex, but still need
  	 * to bump refcount
-@@ -1248,7 +1252,7 @@ static void ubi_notify_add(struct mtd_in
+@@ -1263,7 +1267,7 @@ static void ubi_notify_add(struct mtd_in
  
  	/* called while holding mtd_table_mutex */
  	mutex_lock_nested(&ubi_devices_mutex, SINGLE_DEPTH_NESTING);
--	err = ubi_attach_mtd_dev(mtd, UBI_DEV_NUM_AUTO, 0, 0, false, false);
-+	err = ubi_attach_mtd_dev(mtd, UBI_DEV_NUM_AUTO, 0, max_beb_per1024, false, false);
+-	err = ubi_attach_mtd_dev(mtd, UBI_DEV_NUM_AUTO, 0, 0, false, false, 0);
++	err = ubi_attach_mtd_dev(mtd, UBI_DEV_NUM_AUTO, 0, max_beb_per1024, false, false, 0);
  	mutex_unlock(&ubi_devices_mutex);
  	if (err < 0)
  		__put_mtd_device(mtd);
