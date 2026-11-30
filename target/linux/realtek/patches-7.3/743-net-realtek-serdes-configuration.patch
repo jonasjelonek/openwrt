@@ -1,8 +1,8 @@
 --- a/drivers/net/phy/realtek/realtek_main.c
 +++ b/drivers/net/phy/realtek/realtek_main.c
-@@ -195,6 +195,41 @@
- 
- #define RTL8224_SRAM_RTCT_LEN(pair)		(0x8028 + (pair) * 4)
+@@ -233,6 +233,41 @@
+ #define  RTL8226_RG_LPF_CAP_PAIR_A_MASK		GENMASK(4, 0)
+ #define  RTL8226_RG_LPF_CAP_PAIR_B_MASK		GENMASK(12, 8)
  
 +#define RTL8224_VND1_SERDES_CMD			0x3f8
 +#define RTL8224_VND1_SERDES_READ		0x3fc
@@ -42,7 +42,7 @@
  #define RTL8221B_PHYCR1				0xa430
  #define RTL8221B_PHYCR1_ALDPS_EN		BIT(2)
  #define RTL8221B_PHYCR1_ALDPS_XTAL_OFF_EN	BIT(12)
-@@ -3006,6 +3041,147 @@ static int rtl8224_get_base_addr(struct
+@@ -3147,6 +3182,147 @@ static int rtl8224_get_base_addr(struct
  	return 0;
  }
  
@@ -190,7 +190,7 @@
  static int rtl8224_mdi_config_order(struct phy_device *phydev, u8 port_offset)
  {
  	struct device_node *np = phydev->mdio.dev.of_node;
-@@ -3066,6 +3242,10 @@ static int rtl8224_config_init(struct ph
+@@ -3207,6 +3383,10 @@ static int rtl8224_config_init(struct ph
  		return ret;
  
  	port_offset = phydev->mdio.addr - base_addr;

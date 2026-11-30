@@ -69,9 +69,9 @@ Signed-off-by: Carlo Szelinsky <github@szelinsky.de>
 +    };
 --- a/drivers/hwmon/Kconfig
 +++ b/drivers/hwmon/Kconfig
-@@ -820,6 +820,21 @@ config SENSORS_GXP_FAN_CTRL
+@@ -812,6 +812,21 @@ config SENSORS_GXP_FAN_CTRL
  	  The GXP controls fan function via the CPLD through the use of PWM
- 	  registers. This driver reports status and pwm setting of the fans.
+ 	  registers. This driver enables pwm setting of the fans.
  
 +config SENSORS_HASIVO_MCU
 +	tristate "Hasivo management MCU sensor"
@@ -93,7 +93,7 @@ Signed-off-by: Carlo Szelinsky <github@szelinsky.de>
  	depends on I2C
 --- a/drivers/hwmon/Makefile
 +++ b/drivers/hwmon/Makefile
-@@ -91,6 +91,7 @@ obj-$(CONFIG_SENSORS_GSC)	+= gsc-hwmon.o
+@@ -93,6 +93,7 @@ obj-$(CONFIG_SENSORS_GSC)	+= gsc-hwmon.o
  obj-$(CONFIG_SENSORS_GPD)	+= gpd-fan.o
  obj-$(CONFIG_SENSORS_GPIO_FAN)	+= gpio-fan.o
  obj-$(CONFIG_SENSORS_GXP_FAN_CTRL) += gxp-fan-ctrl.o

@@ -69,7 +69,7 @@ Signed-off-by: Manuel Stocker <mensi@mensi.ch>
 +...
 --- a/drivers/watchdog/Kconfig
 +++ b/drivers/watchdog/Kconfig
-@@ -302,6 +302,20 @@ config MENF21BMC_WATCHDOG
+@@ -331,6 +331,20 @@ config MENF21BMC_WATCHDOG
  	  This driver can also be built as a module. If so the module
  	  will be called menf21bmc_wdt.
  
@@ -92,7 +92,7 @@ Signed-off-by: Manuel Stocker <mensi@mensi.ch>
  	depends on MCB
 --- a/drivers/watchdog/Makefile
 +++ b/drivers/watchdog/Makefile
-@@ -239,6 +239,7 @@ obj-$(CONFIG_NCT6694_WATCHDOG) += nct669
+@@ -240,6 +240,7 @@ obj-$(CONFIG_NCT6694_WATCHDOG) += nct669
  obj-$(CONFIG_ZIIRAVE_WATCHDOG) += ziirave_wdt.o
  obj-$(CONFIG_SOFT_WATCHDOG) += softdog.o
  obj-$(CONFIG_MENF21BMC_WATCHDOG) += menf21bmc_wdt.o

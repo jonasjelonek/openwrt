@@ -44,5 +44,5 @@ Signed-off-by: Paul Tobias <openwrt-commits@tobias.pt>
 +			else
 +				dsa_default_offload_fwd_mark(skb);
  			nskb = skb;
- 		}
- 	} else {
+ 		} else {
+ 			/* Just drop the skb if we can't find the user */

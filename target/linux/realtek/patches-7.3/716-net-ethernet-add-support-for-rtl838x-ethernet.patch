@@ -26,12 +26,12 @@ Submitted-by: John Crispin <john@phrozen.org>
  config NET_VENDOR_REALTEK
  	bool "Realtek devices"
  	default y
--	depends on PCI || (PARPORT && X86)
-+	depends on PCI || (PARPORT && X86) || MACH_REALTEK_RTL
+-	depends on PCI
++	depends on PCI || MACH_REALTEK_RTL
  	help
  	  If you have a network (Ethernet) card belonging to this class, say Y.
  
-@@ -140,4 +140,10 @@ config RTASE
+@@ -126,4 +126,10 @@ config RTASE
  	  To compile this driver as a module, choose M here: the module
  	  will be called rtase. This is recommended.
  
@@ -44,7 +44,7 @@ Submitted-by: John Crispin <john@phrozen.org>
  endif # NET_VENDOR_REALTEK
 --- a/drivers/net/ethernet/realtek/Makefile
 +++ b/drivers/net/ethernet/realtek/Makefile
-@@ -10,3 +10,4 @@ r8169-y += r8169_main.o r8169_firmware.o
+@@ -9,3 +9,4 @@ r8169-y += r8169_main.o r8169_firmware.o
  r8169-$(CONFIG_R8169_LEDS) += r8169_leds.o
  obj-$(CONFIG_R8169) += r8169.o
  obj-$(CONFIG_RTASE) += rtase/
