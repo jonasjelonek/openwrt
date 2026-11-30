@@ -55,7 +55,7 @@ Signed-off-by: Jakub Kicinski <kuba@kernel.org>
 
 --- a/drivers/net/mdio/mdio-realtek-rtl9300.c
 +++ b/drivers/net/mdio/mdio-realtek-rtl9300.c
-@@ -180,6 +180,9 @@
+@@ -181,6 +181,9 @@
  #define PHY_CTRL_MMD_DEVAD			GENMASK(20, 16)
  #define PHY_CTRL_MMD_REG			GENMASK(15, 0)
  
@@ -65,7 +65,7 @@ Signed-off-by: Jakub Kicinski <kuba@kernel.org>
  #define MAP_ADDRS_PER_REG			6
  #define MAP_BITS_PER_ADDR			5
  #define MAP_BITS_PER_BUS			2
-@@ -205,6 +208,7 @@ struct otto_emdio_priv {
+@@ -206,6 +209,7 @@ struct otto_emdio_priv {
  	struct regmap *regmap;
  	struct mutex lock; /* protect HW access */
  	DECLARE_BITMAP(valid_ports, MAX_PORTS);
@@ -73,7 +73,7 @@ Signed-off-by: Jakub Kicinski <kuba@kernel.org>
  	u8 smi_bus[MAX_PORTS];
  	u8 smi_addr[MAX_PORTS];
  	bool smi_bus_is_c45[MAX_SMI_BUSSES];
-@@ -356,7 +360,7 @@ static int otto_emdio_9300_read_c22(stru
+@@ -357,7 +361,7 @@ static int otto_emdio_9300_read_c22(stru
  	struct otto_emdio_cmd_regs cmd_data = {
  		.c22_data	= FIELD_PREP(RTL9300_PHY_CTRL_REG_ADDR, regnum) |
  				  FIELD_PREP(RTL9300_PHY_CTRL_PARK_PAGE, 0x1f) |
@@ -82,7 +82,7 @@ Signed-off-by: Jakub Kicinski <kuba@kernel.org>
  		.io_data	= FIELD_PREP(RTL9300_PHY_CTRL_INDATA, port),
  	};
  
-@@ -370,7 +374,7 @@ static int otto_emdio_9300_write_c22(str
+@@ -371,7 +375,7 @@ static int otto_emdio_9300_write_c22(str
  	struct otto_emdio_cmd_regs cmd_data = {
  		.c22_data	= FIELD_PREP(RTL9300_PHY_CTRL_REG_ADDR, regnum) |
  				  FIELD_PREP(RTL9300_PHY_CTRL_PARK_PAGE, 0x1f) |
@@ -91,25 +91,25 @@ Signed-off-by: Jakub Kicinski <kuba@kernel.org>
  		.io_data	= FIELD_PREP(RTL9300_PHY_CTRL_INDATA, value),
  		.port_mask_low	= BIT(port),
  	};
-@@ -410,7 +414,7 @@ static int otto_emdio_9310_read_c22(stru
+@@ -411,7 +415,7 @@ static int otto_emdio_9310_read_c22(stru
  	struct otto_emdio_cmd_regs cmd_data = {
  		.broadcast	= FIELD_PREP(RTL9310_BC_PORT_ID, port),
  		.c22_data	= FIELD_PREP(RTL9310_PHY_CTRL_REG_ADDR, regnum) |
 -				  FIELD_PREP(RTL9310_PHY_CTRL_MAIN_PAGE, RAW_PAGE(priv)),
 +				  FIELD_PREP(RTL9310_PHY_CTRL_MAIN_PAGE, priv->page[port]),
+ 		.ext_page	= FIELD_PREP(RTL9310_SMI_INDRT_EXT_PAGE,
+ 					     RTL9310_SMI_INDRT_EXT_PAGE_NO_CHANGE),
  	};
- 
- 	return otto_emdio_read_cmd(bus, RTL9310_PHY_CTRL_TYPE_C22, &cmd_data,
-@@ -422,7 +426,7 @@ static int otto_emdio_9310_write_c22(str
+@@ -425,7 +429,7 @@ static int otto_emdio_9310_write_c22(str
  	struct otto_emdio_priv *priv = otto_emdio_bus_to_priv(bus);
  	struct otto_emdio_cmd_regs cmd_data = {
  		.c22_data	= FIELD_PREP(RTL9310_PHY_CTRL_REG_ADDR, regnum) |
 -				  FIELD_PREP(RTL9310_PHY_CTRL_MAIN_PAGE, RAW_PAGE(priv)),
 +				  FIELD_PREP(RTL9310_PHY_CTRL_MAIN_PAGE, priv->page[port]),
+ 		.ext_page	= FIELD_PREP(RTL9310_SMI_INDRT_EXT_PAGE,
+ 					     RTL9310_SMI_INDRT_EXT_PAGE_NO_CHANGE),
  		.io_data	= FIELD_PREP(RTL9310_PHY_CTRL_INDATA, value),
- 		.port_mask_high	= (u32)(BIT_ULL(port) >> 32),
- 		.port_mask_low	= (u32)(BIT_ULL(port)),
-@@ -474,8 +478,12 @@ static int otto_emdio_read_c22(struct mi
+@@ -479,8 +483,12 @@ static int otto_emdio_read_c22(struct mi
  	if (port < 0)
  		return port;
  
@@ -123,7 +123,7 @@ Signed-off-by: Jakub Kicinski <kuba@kernel.org>
  
  	return ret ? ret : value;
  }
-@@ -496,8 +504,17 @@ static int otto_emdio_write_c22(struct m
+@@ -501,8 +509,17 @@ static int otto_emdio_write_c22(struct m
  	if (port < 0)
  		return port;
  
@@ -142,7 +142,7 @@ Signed-off-by: Jakub Kicinski <kuba@kernel.org>
  
  	return ret;
  }
-@@ -608,8 +625,9 @@ static int otto_emdio_9310_setup_control
+@@ -613,8 +630,9 @@ static int otto_emdio_9310_setup_control
  
  static int otto_emdio_notify_phy_attach(struct phy_device *phydev)
  {
@@ -153,7 +153,7 @@ Signed-off-by: Jakub Kicinski <kuba@kernel.org>
  
  	if (port < 0) {
  		/* All subsequent bus operations will fail */
-@@ -617,6 +635,16 @@ static int otto_emdio_notify_phy_attach(
+@@ -622,6 +640,16 @@ static int otto_emdio_notify_phy_attach(
  		return port;
  	}
  
@@ -170,7 +170,7 @@ Signed-off-by: Jakub Kicinski <kuba@kernel.org>
  	return otto_emdio_set_port_polling(priv, port, true);
  }
  
-@@ -632,6 +660,10 @@ static void otto_emdio_notify_phy_detach
+@@ -637,6 +665,10 @@ static void otto_emdio_notify_phy_detach
  	if (port < 0)
  		return;
  

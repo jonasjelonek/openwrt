@@ -20,7 +20,7 @@ Signed-off-by: Taiga Ogawa <zectaiga@gmail.com>
 
 --- a/drivers/net/ethernet/realtek/Kconfig
 +++ b/drivers/net/ethernet/realtek/Kconfig
-@@ -146,4 +146,13 @@ config NET_RTL838X
+@@ -132,4 +132,13 @@ config NET_RTL838X
  	help
  	  Say Y here if you want to use the Realtek rtl838x Gbps Ethernet MAC.
  
@@ -36,7 +36,7 @@ Signed-off-by: Taiga Ogawa <zectaiga@gmail.com>
  endif # NET_VENDOR_REALTEK
 --- a/drivers/net/ethernet/realtek/Makefile
 +++ b/drivers/net/ethernet/realtek/Makefile
-@@ -11,3 +11,4 @@ r8169-$(CONFIG_R8169_LEDS) += r8169_leds
+@@ -10,3 +10,4 @@ r8169-$(CONFIG_R8169_LEDS) += r8169_leds
  obj-$(CONFIG_R8169) += r8169.o
  obj-$(CONFIG_RTASE) += rtase/
  obj-$(CONFIG_NET_RTL838X) += rtl838x_eth.o

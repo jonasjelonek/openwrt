@@ -10,9 +10,9 @@ Signed-off-by: Damien Dejean <dam.dejean@gmail.com>
 ---
 --- a/drivers/net/phy/realtek/realtek_main.c
 +++ b/drivers/net/phy/realtek/realtek_main.c
-@@ -195,6 +195,41 @@
- 
- #define RTL8224_SRAM_RTCT_LEN(pair)		(0x8028 + (pair) * 4)
+@@ -233,6 +233,41 @@
+ #define  RTL8226_RG_LPF_CAP_PAIR_A_MASK		GENMASK(4, 0)
+ #define  RTL8226_RG_LPF_CAP_PAIR_B_MASK		GENMASK(12, 8)
  
 +#define RTL8224_VND1_SERDES_CMD			0x3f8
 +#define RTL8224_VND1_SERDES_READ		0x3fc
