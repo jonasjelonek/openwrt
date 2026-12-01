@@ -702,12 +702,14 @@ static u32 rtpcs_gray_to_binary(u32 gray_code)
 	return binary;
 }
 
-/* Raw SerDes-ID accessors for implementing register operations. */
+/* Raw SerDes-ID accessors: VEND1 covers IDs 0-31, VEND2 covers IDs 32-63. */
 
 static int __rtpcs_sds_read_raw(struct rtpcs_ctrl *ctrl, int sds_id, enum rtpcs_page page,
 				int regnum, int bithigh, int bitlow)
 {
 	int mmd_regnum = rtpcs_sds_to_mmd(page, regnum);
+	int devad = sds_id < PHY_MAX_ADDR ? MDIO_MMD_VEND1 : MDIO_MMD_VEND2;
+	int addr = sds_id % PHY_MAX_ADDR;
 	u16 mask;
 	int val;
 
@@ -715,7 +717,7 @@ static int __rtpcs_sds_read_raw(struct rtpcs_ctrl *ctrl, int sds_id, enum rtpcs_
 		return -EINVAL;
 
 	mask = GENMASK(bithigh, bitlow);
-	val = mdiobus_c45_read(ctrl->bus, sds_id, MDIO_MMD_VEND1, mmd_regnum);
+	val = mdiobus_c45_read(ctrl->bus, addr, devad, mmd_regnum);
 	if (val < 0)
 		return val;
 
@@ -726,11 +728,13 @@ static int __rtpcs_sds_write_mask(struct rtpcs_ctrl *ctrl, int sds_id, enum rtpc
 				  int regnum, u16 mask, u16 set)
 {
 	int mmd_regnum = rtpcs_sds_to_mmd(page, regnum);
+	int devad = sds_id < PHY_MAX_ADDR ? MDIO_MMD_VEND1 : MDIO_MMD_VEND2;
+	int addr = sds_id % PHY_MAX_ADDR;
 
 	if (mask == 0xffff)
-		return mdiobus_c45_write(ctrl->bus, sds_id, MDIO_MMD_VEND1, mmd_regnum, set);
+		return mdiobus_c45_write(ctrl->bus, addr, devad, mmd_regnum, set);
 
-	return mdiobus_c45_modify(ctrl->bus, sds_id, MDIO_MMD_VEND1, mmd_regnum, mask, set);
+	return mdiobus_c45_modify(ctrl->bus, addr, devad, mmd_regnum, mask, set);
 }
 
 static int __rtpcs_sds_write_raw(struct rtpcs_ctrl *ctrl, int sds_id, enum rtpcs_page page,
