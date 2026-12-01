@@ -17,7 +17,7 @@ Signed-off-by: Markus Stockhausen <markus.stockhausen@gmx.de>
  
 +config PCS_RTL_OTTO
 +	tristate "Realtek Otto SerDes PCS"
-+	depends on MACH_REALTEK_RTL || COMPILE_TEST
++	depends on MACH_REALTEK_RTL || ARCH_REALTEK || COMPILE_TEST
 +	select FWNODE_PCS
 +	select PHY_COMMON_PROPS
 +	select PHYLINK

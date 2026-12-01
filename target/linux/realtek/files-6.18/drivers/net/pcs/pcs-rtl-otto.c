@@ -16,7 +16,7 @@
 #include <linux/regmap.h>
 #include <linux/workqueue.h>
 
-#define RTPCS_SDS_CNT				14
+#define RTPCS_SDS_CNT				40
 #define RTPCS_MAX_LINKS_PER_SDS			8
 #define RTPCS_930X_RXCAL_START_MS		200
 #define RTPCS_931X_RXCAL_START_MS		50
@@ -70,6 +70,14 @@
 #define RTPCS_931X_MAC_LINK_STS			0x0ec0
 #define RTPCS_931X_MAC_RX_PAUSE_STS		0x0f00
 #define RTPCS_931X_MAC_TX_PAUSE_STS		0x0ef8
+
+#define RTPCS_933X_CPU_PORT			65
+#define RTPCS_933X_SERDES_CNT			40
+#define RTPCS_933X_MAC_LINK_DUP_STS		0xcba8
+#define RTPCS_933X_MAC_LINK_SPD_STS		0xcb84
+#define RTPCS_933X_MAC_LINK_STS			0xcb6c
+#define RTPCS_933X_MAC_RX_PAUSE_STS		0xcbc0
+#define RTPCS_933X_MAC_TX_PAUSE_STS		0xcbb4
 
 #define RTPCS_838X_SDS_CFG_REG			0x34
 #define RTPCS_838X_RST_GLB_CTRL_0		0x3c
@@ -4650,6 +4658,49 @@ static int rtpcs_931x_init(struct rtpcs_ctrl *ctrl)
 	return rtpcs_93xx_init(ctrl);
 }
 
+/* RTL933X */
+
+static int rtpcs_933x_sds_deactivate(struct rtpcs_serdes *sds)
+{
+	dev_info(sds->ctrl->dev, "SerDes %u: deactivation not yet implemented for RTL933x\n",
+		 sds->id);
+	return -EOPNOTSUPP;
+}
+
+static int rtpcs_933x_sds_activate(struct rtpcs_serdes *sds)
+{
+	dev_info(sds->ctrl->dev, "SerDes %u: activation not yet implemented for RTL933x\n",
+		 sds->id);
+	return -EOPNOTSUPP;
+}
+
+static int rtpcs_933x_sds_config_hw_mode(struct rtpcs_serdes *sds, enum rtpcs_sds_mode hw_mode)
+{
+	dev_info(sds->ctrl->dev, "SerDes %u: mode configuration not yet implemented for RTL933x\n",
+		 sds->id);
+	return -EOPNOTSUPP;
+}
+
+static int rtpcs_933x_sds_set_mode(struct rtpcs_serdes *sds, enum rtpcs_sds_mode hw_mode,
+				   enum rtpcs_sds_usxgmii_submode submode)
+{
+	dev_info(sds->ctrl->dev, "SerDes %u: mode selection not yet implemented for RTL933x\n",
+		 sds->id);
+	return -EOPNOTSUPP;
+}
+
+static int rtpcs_933x_sds_probe(struct rtpcs_serdes *sds)
+{
+	dev_info(sds->ctrl->dev, "SerDes %u: probe not yet implemented for RTL933x\n", sds->id);
+	return -EOPNOTSUPP;
+}
+
+static int rtpcs_933x_init(struct rtpcs_ctrl *ctrl)
+{
+	dev_info(ctrl->dev, "Initialization not yet implemented for RTL933x\n");
+	return -EOPNOTSUPP;
+}
+
 /* Common functions */
 
 static int rtpcs_sds_config_polarity(struct rtpcs_serdes *sds, phy_interface_t if_mode)
@@ -5374,11 +5425,41 @@ static const struct rtpcs_config rtpcs_931x_cfg = {
 	.sds_probe		= rtpcs_931x_sds_probe,
 };
 
+static const struct rtpcs_sds_ops rtpcs_933x_sds_ops = {
+	.read			= rtpcs_generic_sds_op_read,
+	.write			= rtpcs_generic_sds_op_write,
+	.write_mask		= rtpcs_generic_sds_op_write_mask,
+	.set_autoneg		= rtpcs_93xx_sds_set_autoneg,
+	.restart_autoneg	= rtpcs_generic_sds_restart_autoneg,
+	.deactivate		= rtpcs_933x_sds_deactivate,
+	.activate		= rtpcs_933x_sds_activate,
+	.config_hw_mode		= rtpcs_933x_sds_config_hw_mode,
+	.set_hw_mode		= rtpcs_933x_sds_set_mode,
+};
+
+static const struct rtpcs_config rtpcs_933x_cfg = {
+	.cpu_port		= RTPCS_933X_CPU_PORT,
+	.mac_link_dup_sts	= RTPCS_933X_MAC_LINK_DUP_STS,
+	.mac_link_spd_sts	= RTPCS_933X_MAC_LINK_SPD_STS,
+	.mac_link_spd_bits	= RTPCS_93XX_MAC_LINK_SPD_BITS,
+	.mac_link_sts		= RTPCS_933X_MAC_LINK_STS,
+	.mac_rx_pause_sts	= RTPCS_933X_MAC_RX_PAUSE_STS,
+	.mac_tx_pause_sts	= RTPCS_933X_MAC_TX_PAUSE_STS,
+	.serdes_count		= RTPCS_933X_SERDES_CNT,
+	.pcs_ops		= &rtpcs_pcs_ops,
+	.sds_ops		= &rtpcs_933x_sds_ops,
+	.phy_page		= PAGE_FIB,
+	.sds_hw_mode_vals	= rtpcs_93xx_sds_hw_mode_vals,
+	.init			= rtpcs_933x_init,
+	.sds_probe		= rtpcs_933x_sds_probe,
+};
+
 static const struct of_device_id rtpcs_of_match[] = {
 	{ .compatible = "realtek,rtl8380-pcs", .data = &rtpcs_838x_cfg },
 	{ .compatible = "realtek,rtl8392-pcs", .data = &rtpcs_839x_cfg },
 	{ .compatible = "realtek,rtl9301-pcs", .data = &rtpcs_930x_cfg },
 	{ .compatible = "realtek,rtl9311-pcs", .data = &rtpcs_931x_cfg },
+	{ .compatible = "realtek,rtl9330-pcs", .data = &rtpcs_933x_cfg },
 	{ /* sentinel */ }
 };
 MODULE_DEVICE_TABLE(of, rtpcs_of_match);
