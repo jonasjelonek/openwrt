@@ -53,7 +53,7 @@ Signed-off-by: Sander Vanheule <sander@svanheule.net>
  obj-$(CONFIG_PINCTRL_ST) 	+= pinctrl-st.o
 --- /dev/null
 +++ b/drivers/pinctrl/pinctrl-rtl8231.c
-@@ -0,0 +1,530 @@
+@@ -0,0 +1,531 @@
 +// SPDX-License-Identifier: GPL-2.0-only
 +
 +#include <linux/bitfield.h>
@@ -518,7 +518,8 @@ Signed-off-by: Sander Vanheule <sander@svanheule.net>
 +/*
 + * GPIO controller functionality
 + */
-+static int rtl8231_gpio_reg_mask_xlate(struct gpio_regmap *gpio, unsigned int base,
++static int rtl8231_gpio_reg_mask_xlate(struct gpio_regmap *gpio,
++	enum gpio_regmap_operation __maybe_unused op, unsigned int base,
 +	unsigned int offset, unsigned int *reg, unsigned int *mask)
 +{
 +	unsigned int pin_mask = BIT(offset % RTL8231_BITS_VAL);
