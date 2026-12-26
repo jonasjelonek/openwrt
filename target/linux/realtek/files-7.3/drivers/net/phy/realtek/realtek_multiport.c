@@ -15,6 +15,7 @@
 #include <linux/firmware.h>
 #include <linux/crc32.h>
 #include <linux/phy_port.h>
+#include <linux/sfp.h>
 #include <linux/mii.h>
 #include <linux/mdio.h>
 #include <linux/slab.h>
@@ -888,13 +889,16 @@ out:
 }
 
 /* The fibre side of a port runs 1000BASE-X only; a module may support faster modes too */
-static int rtl8214qf_sfp_insert(void *upstream, const struct sfp_eeprom_id *id)
+static int rtl8214qf_configure_mii(struct phy_port *port, bool enable,
+				   phy_interface_t interface)
 {
-	struct phy_device *phydev = upstream;
-	const struct sfp_module_caps *caps = sfp_get_module_caps(phydev->sfp_bus);
+	struct phy_device *phydev = port_phydev(port);
 
-	if (!linkmode_test_bit(ETHTOOL_LINK_MODE_1000baseX_Full_BIT, caps->link_modes)) {
-		phydev_err(phydev, "SFP module without 1000BASE-X is not supported\n");
+	if (!enable)
+		return 0;
+
+	if (interface != PHY_INTERFACE_MODE_1000BASEX) {
+		phydev_err(phydev, "SFP interface %s is not supported\n", phy_modes(interface));
 		return -EINVAL;
 	}
 
@@ -904,11 +908,17 @@ static int rtl8214qf_sfp_insert(void *upstream, const struct sfp_eeprom_id *id)
 	return 0;
 }
 
-static const struct sfp_upstream_ops rtl8214qf_sfp_ops = {
-	.attach = phy_sfp_attach,
-	.detach = phy_sfp_detach,
-	.module_insert = rtl8214qf_sfp_insert,
+static const struct phy_port_ops rtl8214qf_mii_port_ops = {
+	.configure_mii = rtl8214qf_configure_mii,
 };
+
+static int rtl8214qf_attach_mii_port(struct phy_device *phydev, struct phy_port *port)
+{
+	__set_bit(PHY_INTERFACE_MODE_1000BASEX, port->interfaces);
+
+	port->ops = &rtl8214qf_mii_port_ops;
+	return 0;
+}
 
 static int rtl8214qf_probe(struct phy_device *phydev)
 {
@@ -920,7 +930,7 @@ static int rtl8214qf_probe(struct phy_device *phydev)
 
 	phydev->port = PORT_FIBRE;
 
-	return phy_sfp_probe(phydev, &rtl8214qf_sfp_ops);
+	return 0;
 }
 
 /*
@@ -1744,6 +1754,7 @@ static struct phy_driver rtl83xx_phy_driver[] = {
 		.resume		= genphy_resume,
 		.suspend	= genphy_suspend,
 		.write_page	= rtl821x_write_page,
+		.attach_mii_port = rtl8214qf_attach_mii_port,
 	},
 	{
 		.match_phy_device = rtl8214fc_match_phy_device,
