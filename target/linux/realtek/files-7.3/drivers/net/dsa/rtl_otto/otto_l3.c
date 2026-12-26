@@ -5546,7 +5546,7 @@ static int otto_l3_netconf_open(struct otto_l3_ctrl *ctrl)
 	sock->sk->sk_error_report = otto_l3_netconf_data_ready;
 	write_unlock_bh(&sock->sk->sk_callback_lock);
 
-	err = kernel_bind(sock, (struct sockaddr *)&snl, sizeof(snl));
+	err = kernel_bind(sock, (struct sockaddr_unsized *)&snl, sizeof(snl));
 	if (err) {
 		sock_release(sock);
 		return err;
